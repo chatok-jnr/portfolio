@@ -11,7 +11,6 @@ import spring_boot_api from './assets/project_images/spring_boot_api.png';
 import orthonik from './assets/project_images/orthonik.png';
 import solveSudokuImg from './assets/project_images/solveSudoku.png';
 import icpc25Img from './assets/achievement_images/icpc_25.png';
-import buyMeACoffeeQR from './assets/buy_me_a_cofee.jpg';
 import FlippingName from './component/FlippingName';
 import VideoBackground from './component/VideoBackground';
 import RotatingCube from './component/RotatingCube';
