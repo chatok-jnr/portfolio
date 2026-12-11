@@ -8,9 +8,9 @@ import tazaBazarImg from './assets/project_images/tazaBazar.png';
 import biteNowImg from './assets/project_images/biteNow.png';
 import legalAidImg from './assets/project_images/legalAid.png';
 import spring_boot_api from './assets/project_images/spring_boot_api.png';
+import orthonik from './assets/project_images/orthonik.png';
 import solveSudokuImg from './assets/project_images/solveSudoku.png';
 import icpc25Img from './assets/achievement_images/icpc_25.png';
-import buyMeACoffeeQR from './assets/buy_me_a_cofee.jpg';
 import FlippingName from './component/FlippingName';
 import VideoBackground from './component/VideoBackground';
 import RotatingCube from './component/RotatingCube';
@@ -209,6 +209,22 @@ export default function App() {
   };
 
   const projects = [
+    {
+      title: 'Orthonik - Fintech Wallet',
+      tect: 'Java 25, Spring Boot 4.x, Spring Security, JWT, Spring Data Jpa, PostgreSql, Redis, Testcontainer, Docker, Github Actions',
+      short: '',
+      details: [
+        'Built a multi-currency wallet backend (top-up, withdrawal, P2P transfer) on an append-only double-entry ledger en-forced by a DB trigger.',
+        'Prevented overspending and deadlocks with ordered pessimistic locks and lock timeouts, verified by multi-threaded tests on real PostgreSQL.',
+        'Implemented idempotent money APIs using request hashing, stored responses and PostgreSQL advisory locks.',
+        'Built JWT auth with rotating refresh tokens, reuse detection, RBAC and Redis-backed per-IP rate limiting.',
+        'Added concurrency-safe transaction and daily limits, CSV/PDF statements with running balance.',
+        'Wrote Testcontainers tests asserting every transaction balances and wallets match the ledger, run in GitHub Actions CI.'
+      ],
+      image: orthonik,
+      githubLink: 'github.com/orthonik-labs/orthonik-backend',
+      highlights: ['Java 25', 'Spring Boot', 'Spring Security', 'Redis', 'PostgreSql', 'Pessimistic locks', 'Github Actions', 'Docker']
+    },
     {
       title: 'Secure Team Api',
       tech: 'Java 25, Spring Boot 4.x, Spring Security, Spring Data Jpa, PostgreSQL, JWT, Docker, Github Actions',
