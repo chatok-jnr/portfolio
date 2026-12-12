@@ -15,7 +15,7 @@ export const career: Step[] = [
 
 export const education: Step[] = [
   { period: "Final semester, expected Jun 2027", title: "B.Sc. in CSE, University of Information Technology & Sciences (UITS), CGPA 3.63/4.00", image: "images/education/uits.png" },
-  { period: "2021", title: "H.S.C in Science, Hazi Misir Ali University College, GPA 4.75/5.00", image: "images/education/uits.png" },
+  { period: "2021", title: "H.S.C in Science, Hazi Misir Ali University College, GPA 4.75/5.00", image: "images/education/hmc.jpeg" },
 ];
 
 export const projects: Project[] = [
