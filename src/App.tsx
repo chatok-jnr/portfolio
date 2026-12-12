@@ -128,7 +128,7 @@ export default function App() {
 
         <Section id="projects" title="Projects" action={<Search value={projectQuery} onChange={setProjectQuery} placeholder="Search by name or tag" />}>
           {shown.length === 0 && <p>No matching project.</p>}
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map((p) => (
               <article key={p.id} onClick={() => { location.hash = `project-${p.id}`; }} className={`${card} cursor-pointer`}>
                 <div className="min-h-52 flex-1 p-4">
