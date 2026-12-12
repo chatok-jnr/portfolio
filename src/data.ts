@@ -9,8 +9,8 @@ export const profile = {
 };
 
 export const career: Step[] = [
-  { period: "Jul–Sep 2026", title: "Backend Developer Intern (MERN), Maktech", image: "images/career/maktech.png" },
-  { period: "Dec 2025", title: "Industrial Attachment (Remote), Brain Station 23", image: "images/career/brainstation23.png" },
+  { period: "Jul–Sep 2026", title: "Backend Developer Intern (MERN), Maktech", image: "images/career/maktech.jpeg" },
+  { period: "Dec 2025", title: "Industrial Attachment (Remote), Brain Station 23", image: "images/career/brainstation23.jpg" },
 ];
 
 export const education: Step[] = [
