@@ -44,7 +44,7 @@ export default function Skills({ hash, query }: { hash: string; query: string })
       {groups.length === 0 && <p>No matching skill.</p>}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map(([group, list]) => (
-          <article key={group} className={card}>
+          <article key={group} onClick={() => { location.hash = slug(group); }} className={`${card} cursor-pointer`}>
             <h3 className="p-4 text-lg font-bold">{group}</h3>
             <div className="flex-1 p-4">
               <Boxes query={q} list={list.slice(0, 6)} className="grid-cols-[repeat(3,minmax(0,4.25rem))] justify-center" />

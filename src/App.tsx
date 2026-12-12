@@ -21,6 +21,10 @@ const tagColors: Record<string, string> = {
   Express: "bg-gray-200 text-gray-800",
   "Node.js": "bg-teal-100 text-teal-800",
   React: "bg-cyan-100 text-cyan-800",
+  JavaScript: "bg-yellow-100 text-yellow-800",
+  HTML: "bg-orange-100 text-orange-800",
+  CSS: "bg-indigo-100 text-indigo-800",
+  Backtracking: "bg-purple-100 text-purple-800",
 };
 
 function Tags({ list = [] }: { list?: string[] }) {
@@ -70,7 +74,7 @@ function Links({ p }: { p: Project }) {
   return (
     <>
       {p.github && <a className={button} href={p.github} target="_blank" rel="noreferrer">GitHub</a>}
-      {p.live && <a className={button} href={p.live} target="_blank" rel="noreferrer">Live API</a>}
+      {p.live && <a className={button} href={p.live} target="_blank" rel="noreferrer">{["sudoku", "legalaid"].includes(p.id) ? "Live Demo" : "Live API"}</a>}
       {!p.github && <span className={`${button} opacity-40`}>GitHub</span>}
       {!p.live && <span className={`${button} opacity-40`}>Live API</span>}
     </>
@@ -128,8 +132,8 @@ export default function App() {
             {shown.map((p) => (
               <article key={p.id} onClick={() => { location.hash = `project-${p.id}`; }} className={`${card} cursor-pointer`}>
                 <div className="min-h-52 flex-1 p-4">
-                  <h3 className="text-lg">{p.name}</h3>
-                  <p className="mt-2 line-clamp-5 text-sm text-gray-800">{p.description}</p>
+                  <h3 className="text-lg font-bold">{p.name}</h3>
+                  <p className="mt-5 line-clamp-5 text-md text-gray-800">{p.description}</p>
                 </div>
                 <div className="p-4"><Tags list={p.tech} /></div>
                 <div className="flex justify-between gap-1 p-3" onClick={(e) => e.stopPropagation()}>
@@ -165,7 +169,7 @@ export default function App() {
           <Modal label={open.name} back="#projects">
             {open.image && <img src={open.image} alt="" onError={(e) => { e.currentTarget.hidden = true; }} className="h-60 w-full object-cover" />}
             <div className="space-y-4 p-6">
-              <h3 className="text-2xl">{open.name}</h3>
+              <h3 className="text-2xl font-bold">{open.name}</h3>
               <p>{open.description}</p>
               <p className="whitespace-pre-line text-gray-800">{open.details}</p>
               <Tags list={open.tech} />
