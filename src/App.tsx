@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import Navbar from "./Navbar";
 import { FaDiscord, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { achievements, career, contacts, education, profile, projects, type Project, type Step } from "./data";
 import Skills from "./Skills";
@@ -57,13 +58,7 @@ export default function App() {
 
   return (
     <>
-    <nav aria-label="Sections" className="sticky top-0 z-[5] overflow-x-auto border-b border-gray-300 bg-paper">
-      <ul className="mx-auto flex h-14 w-max items-center gap-1 px-3">
-        {["Home", "Career", "Projects", "Skills", "Achievements", "Education"].map((n) => (
-          <li key={n}><a href={`#${n.toLowerCase()}`} className="rounded-full px-3 py-1.5 hover:bg-black/5">{n}</a></li>
-        ))}
-      </ul>
-    </nav>
+    <Navbar />
     <main className="mx-auto max-w-6xl px-5">
       <header id="home" className="flex min-h-[calc(100svh-3.5rem)] scroll-mt-14 flex-col items-center justify-center py-10 text-center">
         {noPhoto ? (
@@ -72,7 +67,7 @@ export default function App() {
           <img src={profile.photo} alt={profile.name} onError={() => setNoPhoto(true)} className="mx-auto size-56 rounded-full border-4 border-white object-cover" />
         )}
         <h1 className="mt-6 text-3xl font-normal">{profile.name}</h1>
-        <p className="mt-5 max-w-2xl text-xl leading-9 sm:text-2xl sm:leading-10">{profile.summary}</p>
+        <p className="mt-5 max-w-2xl text-xl text-left leading-9 sm:text-2xl sm:leading-10">{profile.summary}</p>
         <nav aria-label="Contact" className="mt-8 flex justify-center gap-4">
           {(Object.keys(contacts) as (keyof typeof contacts)[]).map((k) => {
             const Icon = icons[k];
@@ -83,6 +78,13 @@ export default function App() {
             );
           })}
         </nav>
+        <a
+  href="resume.pdf"
+  download="Md_Sakib_Hosen_Resume.pdf"
+  className="mt-6 rounded-full bg-ink px-6 py-3 text-lg text-white hover:opacity-90"
+>
+  Download resume
+</a>
       </header>
 
       <Section id="career" title="Career"><Timeline steps={career} /></Section>
