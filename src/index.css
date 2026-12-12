@@ -2,7 +2,9 @@
 
 @theme { 
     --font-sans: "Love Ya Like A Sister", 
-    cursive; --color-paper: #faf7f0; 
+    cursive; 
+    --color-paper: #FFFFFF; 
+    --color-card: #FFFFFF;
     --color-ink: #141a2b; 
     --color-accent: #6e5a96; 
 }

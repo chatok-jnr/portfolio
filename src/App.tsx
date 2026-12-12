@@ -64,7 +64,7 @@ export default function App() {
         ))}
       </ul>
     </nav>
-    <main className="mx-auto max-w-4xl px-5">
+    <main className="mx-auto max-w-6xl px-5">
       <header id="home" className="flex min-h-[calc(100svh-3.5rem)] scroll-mt-14 flex-col items-center justify-center py-10 text-center">
         {noPhoto ? (
           <div className="mx-auto grid size-56 place-items-center rounded-full bg-accent/15 text-5xl font-normal text-accent">CJ</div>
@@ -88,7 +88,7 @@ export default function App() {
       <Section id="career" title="Career"><Timeline steps={career} /></Section>
 
       <Section id="projects" title="Projects">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {projects.map((p) => (
             <article key={p.id} onClick={() => { location.hash = `project-${p.id}`; }} className={`${card} cursor-pointer`}>
               <div className="flex-1 p-4">
@@ -110,7 +110,7 @@ export default function App() {
       </Section>
 
       <Section id="achievements" title="Achievements">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {achievements.map((a) => (
             <article key={a.title} className={card}>
               {a.image && <img src={a.image} alt="" onError={(e) => { e.currentTarget.hidden = true; }} className="h-36 w-full rounded-t-2xl object-cover" />}

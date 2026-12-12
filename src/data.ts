@@ -47,8 +47,11 @@ export const skills: Record<string, string[]> = {
 
 export const achievements: { title: string; description: string; image?: string }[] = [
   { title: "ICPC Regional Finalist", image: "images/achievements/icpc.jpg", description: "ICPC Asia Dhaka Regional, 2024 and 2025, with Team UITS_ACES." },
-  { title: "Contest Champion", image: "images/achievements/champion.jpg", description: "UITS Hackify Fest 2025, Intra University Programming Contest 2025 and UITS Winter Fest 2024 (solo)." },
   { title: "Inter-University Contests", image: "images/achievements/contests.jpg", description: "Competed in 6 contests, including IUT, KUET, UIU, AUST and UU." },
+  { title: "BUBT collaborative contest 2025", image: "images/achievements/contests.jpg", description: "Placed 20th among 70+ team" },
+  { title: "UITS Hackify Fest 2025", image: "images/achievements/champion.jpg", description: "Champion by solving most problem" },
+  { title: "Intra University Programming Contest 2025", image: "images/achievements/champion.jpg", description: "Champion" },
+  { title: "UITS Winter Fest 2024 (solo)", image: "images/achievements/champion.jpg", description: "Champion" },
 ];
 
 export const contacts = {

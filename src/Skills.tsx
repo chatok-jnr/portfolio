@@ -33,7 +33,7 @@ export default function Skills({ hash }: { hash: string }) {
   const open = Object.entries(skills).find(([group]) => slug(group) === hash);
   return (
     <>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(skills).map(([group, list]) => (
           <article key={group} className={card}>
             <h3 className="p-4 text-lg">{group}</h3>
