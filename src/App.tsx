@@ -78,13 +78,13 @@ export default function App() {
             );
           })}
         </nav>
-        <a
-  href="resume.pdf"
-  download="Md_Sakib_Hosen_Resume.pdf"
-  className="mt-6 rounded-full bg-ink px-6 py-3 text-lg text-white hover:opacity-90"
->
-  Download resume
-</a>
+          <a
+            href="resume.pdf"
+            download="Md_Sakib_Hosen_Resume.pdf"
+            className="mt-6 rounded-full bg-ink px-6 py-3 text-lg text-white hover:opacity-90"
+          >
+            Download resume
+          </a>
       </header>
 
       <Section id="career" title="Career"><Timeline steps={career} /></Section>
