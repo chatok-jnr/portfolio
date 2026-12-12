@@ -91,10 +91,10 @@ export default function App() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {projects.map((p) => (
             <article key={p.id} onClick={() => { location.hash = `project-${p.id}`; }} className={`${card} cursor-pointer`}>
-              <div className="flex-1 p-4">
-                <h3 className="text-lg">{p.name}</h3>
-                <p className="mt-2 line-clamp-3 text-sm text-gray-800">{p.description}</p>
-              </div>
+              <div className="min-h-52 flex-1 p-4">
+  <h3 className="text-lg">{p.name}</h3>
+  <p className="mt-2 line-clamp-5 text-sm text-gray-800">{p.description}</p>
+</div>
               <p className="p-4 text-sm">{p.tech?.join(", ")}</p>
               <div className="flex justify-between gap-1 p-3" onClick={(e) => e.stopPropagation()}>
                 <Links p={p} />
@@ -127,15 +127,15 @@ export default function App() {
 
       {open && (
         <Modal label={open.name} back="#projects">
-          {open.image && <img src={open.image} alt="" onError={(e) => { e.currentTarget.hidden = true; }} className="h-60 w-full object-cover" />}
-          <div className="space-y-4 p-6">
-            <h3 className="text-2xl">{open.name}</h3>
-            <p>{open.description}</p>
-            <p className="whitespace-pre-line text-gray-800">{open.details}</p>
-            <p>{open.tech?.join(", ")}</p>
-            <div className="flex flex-wrap gap-2"><Links p={open} /></div>
-          </div>
-        </Modal>
+  {open.image && <img src={open.image} alt="" onError={(e) => { e.currentTarget.hidden = true; }} className="h-60 w-full object-cover" />}
+  <div className="space-y-4 p-6">
+    <h3 className="text-2xl">{open.name}</h3>
+    <p>{open.description}</p>
+    <p className="whitespace-pre-line text-gray-800">{open.details}</p>
+    <p>{open.tech?.join(", ")}</p>
+    <div className="flex flex-wrap gap-2"><Links p={open} /></div>
+  </div>
+</Modal>
       )}
     </main>
     </>
