@@ -77,5 +77,5 @@ export const contacts = {
   github: "https://github.com/chatok-jnr",
   email: "mailto:md.sakib.hos3n@gmail.com",
   linkedin: "https://linkedin.com/in/chatok-junior",
-  discord: "https://discord.com/users/your-id",
+  discord: "https://discord.com/users/741680363453022279",
 };
