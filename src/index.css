@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@theme { --font-sans: "Love Ya Like A Sister", cursive; --color-paper: #faf7f0; --color-ink: #141a2b; --color-accent: #6e5a96; }
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); -webkit-text-stroke: 0.35px currentColor; }
