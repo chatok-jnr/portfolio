@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 
-export const card = "flex flex-col divide-y divide-gray-300 rounded-2xl border border-gray-300 bg-card transition-shadow hover:shadow-lg";
+export const card = "flex flex-col divide-y divide-gray-300 rounded-2xl border border-gray-300 bg-card transition-shadow duration-75 hover:shadow-lg";
 export const button = "cursor-pointer whitespace-nowrap rounded-full border border-gray-400 px-3 py-1 text-xs hover:bg-black/5";
 
 export function Modal({ label, back, children }: { label: string; back: string; children: ReactNode }) {

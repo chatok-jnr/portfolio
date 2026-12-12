@@ -38,9 +38,9 @@ export default function Skills({ hash }: { hash: string }) {
           <article key={group} className={card}>
             <h3 className="p-4 text-lg">{group}</h3>
             <div className="flex-1 p-4"><Boxes list={list.slice(0, 6)} /></div>
-            <div className="flex items-center justify-between p-4 text-sm">
+            <div className="flex items-center justify-between px-2 py-2 text-xs">
               <span>{list.length > 6 ? `+ ${list.length - 6} more` : ""}</span>
-              <a href={slug(group)} className={button}>View details</a>
+              <a href={slug(group)} className={`${button} px-4! py-1! text-sm!`}>Details</a>
             </div>
           </article>
         ))}
