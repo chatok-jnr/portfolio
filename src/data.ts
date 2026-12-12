@@ -19,21 +19,40 @@ export const education: Step[] = [
 ];
 
 export const projects: Project[] = [
-  { id: "orthonik", name: "Orthonik", image: "images/projects/orthonik.png", tech: ["Java 25", "Spring Boot 4", "PostgreSQL", "Redis"],
+  {
+    id: "orthonik", 
+    name: "Orthonik", 
+    image: "images/projects/orthonik.png", 
+    tech: ["Java 25", "Spring Boot 4", "PostgreSQL", "Redis", "GithubAction", "Docker"],
     description: "A multi-currency wallet backend with top-up, withdrawal and P2P transfer on a double-entry ledger.",
     details: "• Append-only double-entry ledger enforced by a database trigger\n• Ordered pessimistic locks and lock timeouts against overspending and deadlocks\n• Idempotent money APIs\n• JWT auth with rotating refresh tokens, RBAC and Redis rate limiting\n• Local k6 load test: ~1,100 transfers/sec at 200 concurrent users (p95 338 ms), no server errors\n• Testcontainers tests run in GitHub Actions",
-    github: "https://github.com/orthonik-labs/orthonik-backend", live: "https://orthonik-backend.onrender.com" },
-  { id: "legalaid", name: "LegalAid", image: "images/projects/legalaid.png", tech: ["Java 21", "Spring Boot", "PostgreSQL", "Docker"],
+    github: "https://github.com/orthonik-labs/orthonik-backend", live: "https://orthonik-backend.onrender.com"
+  },
+  {
+    id: "legalaid", name: "LegalAid", image: "images/projects/legalaid.png", tech: ["Java 21", "Spring Boot", "PostgreSQL", "Docker"],
     description: "A legal service marketplace backend for clients, lawyers and admins.",
     details: "• Modular monolith with a 35-table PostgreSQL schema\n• JWT auth with Google OAuth 2.0 and refresh token rotation\n• Contract state machine with role-based cancellation rules\n• Fixed an N+1 query problem, cutting 72 queries to 1 per page",
-    github: "https://github.com/chatok-jnr/LegalAid-Backend", live: "https://devlab-legalaid.vercel.app/" },
-  { id: "secureteam", name: "SecureTeam API", image: "images/projects/secureteam.png", tech: ["Spring Boot 4", "Spring Security", "PostgreSQL"],
+    github: "https://github.com/chatok-jnr/LegalAid-Backend", live: "https://devlab-legalaid.vercel.app/"
+  },
+  {
+    id: "secureteam", name: "SecureTeam API", image: "images/projects/secureteam.png", tech: ["Spring Boot 4", "Spring Security", "PostgreSQL"],
     description: "A role-based team management API with JWT authentication in HttpOnly cookies.",
     details: "• Account lockout after repeated failed logins\n• Endpoint and method-level authorization\n• Hashed, revocable refresh tokens\n• JUnit, Mockito and MockMvc tests\n• CI/CD with GitHub Actions, Docker and Railway",
-    github: "https://github.com/chatok-jnr/secure-team-api" },
-  { id: "bitenow", name: "BiteNow", image: "images/projects/bitenow.png", tech: ["Node.js", "Express", "MongoDB", "React"],
+    github: "https://github.com/chatok-jnr/secure-team-api"
+  },
+  {
+    id: "bitenow", name: "BiteNow", image: "images/projects/bitenow.png", tech: ["Node.js", "Express", "MongoDB", "React"],
     description: "A food delivery platform for customers, restaurants, riders and admins.",
-    details: "Built the backend REST APIs with Node.js, Express and MongoDB." },
+    details: "Built the backend REST APIs with Node.js, Express and MongoDB."
+  },
+  {
+    id: "sudoku", name: "Sudoku Solver", image: "images/projects/sudoku.png",
+    tech: ["JavaScript", "HTML", "CSS", "Backtracking", "Game"],
+    description: "A web app that solves Sudoku puzzles instantly. Enter the known numbers, click Solve, and a recursive backtracking algorithm fills in the rest of the grid.",
+    details: "• Built with plain HTML, CSS and JavaScript\n• Places a valid number in each empty cell and moves on recursively\n• Backtracks when a choice leads to a dead end\n• Runs entirely in the browser",
+    github: "https://github.com/chatok-jnr/sudokuSolver",
+    live: "https://chatok-jnr.github.io/sudokuSolver/"
+  },
 ];
 
 export const skills: Record<string, string[]> = {
