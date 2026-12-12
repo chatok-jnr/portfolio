@@ -1,12 +1,37 @@
+
 @import "tailwindcss";
 
-@theme { 
+@theme {
     --font-sans: "Ubuntu", system-ui, sans-serif;
-    --color-paper: #FFFFFF; 
-    --color-card: #FFFFFF;
-    --color-ink: #141a2b; 
-    --color-accent: #6e5a96; 
+
+    --color-paper: #FFFFFF;
+    --color-card: #FAFAFA;
+    --color-ink: #111111;
+    --color-accent: #111111;
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--color-paper); color: var(--color-ink); }
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+}
+
+/* Monochrome images */
+img {
+    filter: grayscale(100%);
+    transition: filter 300ms ease;
+}
+
+img:hover {
+    filter: grayscale(0%);
+}
+
+/* Selection */
+::selection {
+    background: #111111;
+    color: #FFFFFF;
+}
+

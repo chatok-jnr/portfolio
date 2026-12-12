@@ -5,7 +5,8 @@ export type Step = { period: string; title: string; image?: string };
 export const profile = {
   name: "𝗖𝗵𝗮𝘁𝗼𝗸 𝗝𝘂𝗻𝗶𝗼𝗿",
   photo: "images/profile/photo.jpg",
-  summary: "I write 𝗝𝗮𝘃𝗮 code because I love building things. Sometimes I even understand everything I've written. Sometimes I leave that for future me🐸",
+  summary1: "I enjoy to write 𝗝𝗮𝘃𝗮, build backend systems, solve problems, and occasionally argue with the compiler. Usually, 𝗜 𝘄𝗶𝗻.",
+  summary2: "Comfortable with 𝗦𝗽𝗿𝗶𝗻𝗴 𝗕𝗼𝗼𝘁, 𝗘𝘅𝗽𝗿𝗲𝘀𝘀.𝗷𝘀, databases, and turning ideas into working software."
 };
 
 export const career: Step[] = [
