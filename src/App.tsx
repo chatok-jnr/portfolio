@@ -3,6 +3,7 @@ import Navbar from "./Navbar";
 import { FaDiscord, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { achievements, career, contacts, education, profile, projects, type Project, type Step } from "./data";
 import Skills from "./Skills";
+import Search from "./Search";
 import { Modal, button, card } from "./ui";
 
 const icons = { github: FaGithub, email: FaEnvelope, linkedin: FaLinkedin, discord: FaDiscord };
@@ -34,11 +35,16 @@ function Tags({ list = [] }: { list?: string[] }) {
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-16 py-12">
-      <h2 className="text-3xl font-normal">{title}</h2>
-      <div className="mb-8 mt-2 h-1 w-8 bg-accent" />
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-3xl font-normal">{title}</h2>
+          <div className="mt-2 h-1 w-8 bg-accent" />
+        </div>
+        {action}
+      </div>
       {children}
     </section>
   );
@@ -76,6 +82,11 @@ export default function App() {
   const [noPhoto, setNoPhoto] = useState(false);
   const open = projects.find((p) => hash === `#project-${p.id}`);
 
+  const [projectQuery, setProjectQuery] = useState("");
+  const [skillQuery, setSkillQuery] = useState("");
+  const q = projectQuery.trim().toLowerCase();
+  const shown = projects.filter((p) => [p.name, ...(p.tech ?? [])].some((text) => text.toLowerCase().includes(q)));
+
   useEffect(() => {
     const onHash = () => setHash(location.hash);
     addEventListener("hashchange", onHash);
@@ -111,12 +122,13 @@ export default function App() {
 
         <Section id="career" title="Career"><Timeline steps={career} /></Section>
 
-        <Section id="projects" title="Projects">
+        <Section id="projects" title="Projects" action={<Search value={projectQuery} onChange={setProjectQuery} placeholder="Search by name or tag" />}>
+          {shown.length === 0 && <p>No matching project.</p>}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {projects.map((p) => (
+            {shown.map((p) => (
               <article key={p.id} onClick={() => { location.hash = `project-${p.id}`; }} className={`${card} cursor-pointer`}>
                 <div className="min-h-52 flex-1 p-4">
-                  <h3 className="text-lg font-bold">{p.name}</h3>
+                  <h3 className="text-lg">{p.name}</h3>
                   <p className="mt-2 line-clamp-5 text-sm text-gray-800">{p.description}</p>
                 </div>
                 <div className="p-4"><Tags list={p.tech} /></div>
@@ -129,8 +141,8 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="skills" title="Skills">
-          <Skills hash={hash} />
+        <Section id="skills" title="Skills" action={<Search value={skillQuery} onChange={setSkillQuery} placeholder="Search a skill" />}>
+          <Skills hash={hash} query={skillQuery} />
         </Section>
 
         <Section id="achievements" title="Achievements">

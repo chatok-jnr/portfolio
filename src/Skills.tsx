@@ -14,13 +14,15 @@ const icons: Record<string, [IconType, string]> = {
 };
 const slug = (s: string) => `#skill-${s.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
-function Boxes({ list, className }: { list: string[]; className: string }) {
+const matches = (name: string, query: string) => name.toLowerCase().includes(query);
+
+function Boxes({ list, className, query = "" }: { list: string[]; className: string; query?: string }) {
   return (
     <ul className={`grid gap-3 ${className}`}>
       {list.map((name) => {
         const [Icon, color] = icons[name] ?? [FaCode, "#6e5a96"];
         return (
-          <li key={name} className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-gray-300 p-1 text-center">
+          <li key={name} className={`flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border p-1 text-center ${query && matches(name, query) ? "border-2 border-accent bg-accent/15" : "border-gray-300"}`}>
             <Icon className="shrink-0 text-2xl" style={{ color }} />
             <span className="text-[10px] leading-tight">{name}</span>
           </li>
@@ -30,16 +32,22 @@ function Boxes({ list, className }: { list: string[]; className: string }) {
   );
 }
 
-export default function Skills({ hash }: { hash: string }) {
+export default function Skills({ hash, query }: { hash: string; query: string }) {
   const open = Object.entries(skills).find(([group]) => slug(group) === hash);
+  const q = query.trim().toLowerCase();
+  // keep only groups with a match, and move the matching skills to the front
+  const groups = Object.entries(skills)
+    .filter(([, list]) => list.some((name) => matches(name, q)))
+    .map(([group, list]) => [group, [...list].sort((a, b) => Number(matches(b, q)) - Number(matches(a, q)))] as const);
   return (
     <>
+      {groups.length === 0 && <p>No matching skill.</p>}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {Object.entries(skills).map(([group, list]) => (
+        {groups.map(([group, list]) => (
           <article key={group} className={card}>
             <h3 className="p-4 text-lg font-bold">{group}</h3>
             <div className="flex-1 p-4">
-              <Boxes list={list.slice(0, 6)} className="grid-cols-[repeat(3,minmax(0,4.25rem))] justify-center" />
+              <Boxes query={q} list={list.slice(0, 6)} className="grid-cols-[repeat(3,minmax(0,4.25rem))] justify-center" />
             </div>
             <div className="flex items-center justify-between p-3">
               <span className="text-xs">{list.length > 6 ? `+ ${list.length - 6} more` : ""}</span>
