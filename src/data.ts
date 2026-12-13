@@ -3,19 +3,35 @@ export type Project = { id: string; name: string; image?: string; tech?: string[
 export type Step = { period: string; title: string; image?: string };
 
 export const profile = {
-  name: "Chatok Junior",
+  name: "𝗖𝗵𝗮𝘁𝗼𝗸 𝗝𝘂𝗻𝗶𝗼𝗿",
   photo: "images/profile/photo.jpg",
-  summary: "Backend Developer focused on building reliable and well-structured backend systems using Java, Spring Boot, and PostgreSQL.",
+  summary1: "I enjoy to write 𝗝𝗮𝘃𝗮, build backend systems, solve problems, and occasionally argue with the compiler. Usually, 𝗜 𝘄𝗶𝗻.",
+  summary2: "Comfortable with 𝗦𝗽𝗿𝗶𝗻𝗴 𝗕𝗼𝗼𝘁, 𝗘𝘅𝗽𝗿𝗲𝘀𝘀.𝗷𝘀, databases, and turning ideas into working software."
 };
 
 export const career: Step[] = [
-  { period: "Jul–Sep 2026", title: "Backend Developer Intern (MERN), Maktech", image: "images/career/maktech.jpeg" },
-  { period: "Dec 2025", title: "Industrial Attachment (Remote), Brain Station 23", image: "images/career/brainstation23.jpg" },
+  { 
+    period: "Jul–Sep 2026", 
+    title: "Backend Developer Intern | Maktech", 
+    image: "images/career/maktech.jpeg" 
+  },
+  { 
+    period: "Dec 2025", 
+    title: "Industrial Attachment (Remote) | Brain Station 23", 
+    image: "images/career/brainstation23.jpg" },
 ];
 
 export const education: Step[] = [
-  { period: "Final semester, expected Jun 2027", title: "B.Sc. in CSE, University of Information Technology & Sciences (UITS), CGPA 3.63/4.00", image: "images/education/uits.png" },
-  { period: "2021", title: "H.S.C in Science, Hazi Misir Ali University College, GPA 4.75/5.00", image: "images/education/hmc.jpeg" },
+  { 
+    period: "Final semester, expected Jun 2027", 
+    title: "B.Sc. in CSE, University of Information Technology & Sciences (UITS), CGPA 3.63/4.00", 
+    image: "images/education/uits.png" 
+  },
+  { 
+    period: "2021", 
+    title: "H.S.C in Science, Hazi Misir Ali University College, GPA 4.75/5.00", 
+    image: "images/education/hmc.jpeg" 
+  },
 ];
 
 export const projects: Project[] = [
@@ -23,7 +39,7 @@ export const projects: Project[] = [
     id: "orthonik", 
     name: "Orthonik", 
     image: "images/projects/orthonik.png", 
-    tech: ["Java 25", "Spring Boot 4", "PostgreSQL", "Redis", "GithubAction", "Docker"],
+    tech: ["Java 25", "Spring Boot", "Redis", "PostgreSQL", "CI/CD", "Docker"],
     description: "A multi-currency wallet backend with top-up, withdrawal and P2P transfer on a double-entry ledger.",
     details: "• Append-only double-entry ledger enforced by a database trigger\n• Ordered pessimistic locks and lock timeouts against overspending and deadlocks\n• Idempotent money APIs\n• JWT auth with rotating refresh tokens, RBAC and Redis rate limiting\n• Local k6 load test: ~1,100 transfers/sec at 200 concurrent users (p95 338 ms), no server errors\n• Testcontainers tests run in GitHub Actions",
     github: "https://github.com/orthonik-labs/orthonik-backend", live: "https://orthonik-backend.onrender.com"
@@ -60,7 +76,7 @@ export const skills: Record<string, string[]> = {
   Backend: ["Spring Boot", "Spring Security", "Spring Data JPA", "REST APIs", "Redis", "Pessimistic Locking"],
   Database: ["PostgreSQL", "MySQL", "Hibernate"],
   Testing: ["JUnit 5", "Mockito", "MockMvc", "k6", "Testcontainers", "Unit Testing", "Integration Testing", "Load Testing"],
-  "DevOps & Tools": ["Git", "Docker", "GitHub Actions", "Maven", "Postman", "Flyway", "CI/CD"],
+  "DevOps & Tools": ["Git", "Docker", "GitHub Actions", "Maven", "Postman", "Flyway", "CI/CD", "Linux", "Dbeaver"],
   Concepts: ["DSA", "OOP", "Modular Monolith", "Layered Architecture", "Double-Entry Ledger", "Idempotency", "Concurrency Control"],
 };
 
