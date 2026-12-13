@@ -3,9 +3,9 @@ export type Project = { id: string; name: string; image?: string; tech?: string[
 export type Step = { period: string; title: string; image?: string };
 
 export const profile = {
-  name: "Chatok Junior",
+  name: "𝗖𝗵𝗮𝘁𝗼𝗸 𝗝𝘂𝗻𝗶𝗼𝗿",
   photo: "images/profile/photo.jpg",
-  summary: "Backend Developer focused on building reliable and well-structured backend systems using Java, Spring Boot, and PostgreSQL.",
+  summary: "I write 𝗝𝗮𝘃𝗮 code because I love building things. Sometimes I even understand everything I've written. Sometimes I leave that for future me🐸",
 };
 
 export const career: Step[] = [

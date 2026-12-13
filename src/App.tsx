@@ -107,8 +107,9 @@ export default function App() {
           ) : (
             <img src={profile.photo} alt={profile.name} onError={() => setNoPhoto(true)} className="mx-auto size-56 rounded-full border-4 border-white object-cover" />
           )}
-          <h1 className="mt-6 text-3xl font-normal">{profile.name}</h1>
-          <p className="mt-5 max-w-2xl text-left text-xl leading-9 sm:text-2xl sm:leading-10">{profile.summary}</p>
+          <h1 className="mt-6 text-3xl">{profile.name}</h1>
+          <h3 className = "mt-3 text-xl">Java Backend Engineer | ICPC Regionalist '24, '25</h3>
+          <p className="mt-6 max-w-2xl text-left text-xl leading-9 sm:text-2xl sm:leading-10">{profile.summary}</p>
           <nav aria-label="Contact" className="mt-8 flex justify-center gap-4">
             {(Object.keys(contacts) as (keyof typeof contacts)[]).map((k) => {
               const Icon = icons[k];
