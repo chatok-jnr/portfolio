@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import { FaCode, FaJava } from "react-icons/fa6";
-import { SiApachemaven, SiCplusplus, SiDocker, SiFlyway, SiGit, SiGithubactions, SiHibernate, SiJavascript, SiJunit5, SiK6, SiMysql, SiPostgresql, SiPostman, SiRedis, SiSpringboot, SiSpringsecurity } from "react-icons/si";
+import { SiApachemaven, SiCplusplus, SiDocker, SiExpress, SiFlyway, SiGit, SiGithubactions, SiHibernate, SiJavascript, SiJunit5, SiK6, SiMysql, SiPostgresql, SiPostman, SiPrisma, SiRedis, SiSpringboot, SiSpringsecurity } from "react-icons/si";
 import { skills } from "./data";
 import { Modal, button, card } from "./ui";
 
@@ -9,8 +9,10 @@ const icons: Record<string, [IconType, string]> = {
   "Spring Boot": [SiSpringboot, "#6db33f"], "Spring Security": [SiSpringsecurity, "#6db33f"], Redis: [SiRedis, "#ff4438"],
   PostgreSQL: [SiPostgresql, "#4169e1"], MySQL: [SiMysql, "#4479a1"], Hibernate: [SiHibernate, "#59666c"],
   "JUnit 5": [SiJunit5, "#25a162"], k6: [SiK6, "#7d64ff"], Git: [SiGit, "#f05032"], Docker: [SiDocker, "#2496ed"],
+  "Docker Compose": [SiDocker, "#2496ed"],
   "GitHub Actions": [SiGithubactions, "#2088ff"], Maven: [SiApachemaven, "#c71a36"], Postman: [SiPostman, "#ff6c37"],
   Flyway: [SiFlyway, "#cc0200"],
+  "Express.js": [SiExpress, "#444444"], Prisma: [SiPrisma, "#2d3748"],
 };
 const slug = (s: string) => `#skill-${s.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 

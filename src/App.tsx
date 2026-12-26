@@ -1,4 +1,3 @@
-
 import { useEffect, useState, type ReactNode } from "react";
 import Navbar from "./Navbar";
 import {
@@ -39,6 +38,8 @@ const tagColors: Record<string, string> = {
   PostgreSQL: "bg-gray-200 text-black",
   Redis: "bg-gray-100 text-black",
   Docker: "bg-gray-200 text-black",
+  "Docker Compose": "bg-gray-200 text-black",
+  TypeScript: "bg-gray-100 text-black",
   MongoDB: "bg-gray-100 text-black",
   Express: "bg-gray-200 text-black",
   "Node.js": "bg-gray-100 text-black",
@@ -143,7 +144,7 @@ function Links({ p }: { p: Project }) {
           target="_blank"
           rel="noreferrer"
         >
-          {["sudoku", "legalaid"].includes(p.id)
+          {["sudoku", "legalaid", "applydb"].includes(p.id)
             ? "Live Demo"
             : "Live API"}
         </a>
@@ -288,7 +289,7 @@ export default function App() {
                 onClick={() => {
                   location.hash = `project-${p.id}`;
                 }}
-               className={`${card} cursor-pointer`}
+                className={`${card} cursor-pointer`}
               >
                 <div className="min-h-52 flex-1 p-4">
                   <h3 className="text-lg font-bold tracking-tight">
@@ -388,20 +389,20 @@ export default function App() {
                 onError={(e) => {
                   e.currentTarget.hidden = true;
                 }}
-                className="h-60 w-full object-cover"
+                className="mb-4 h-auto w-full shrink-0 sm:mb-8"
               />
             )}
 
-            <div className="space-y-4 p-6">
-              <h3 className="text-2xl font-bold">
+            <div className="space-y-5 p-5 sm:p-8">
+              <h3 className="text-2xl font-bold sm:text-4xl">
                 {open.name}
               </h3>
 
-              <p className="text-gray-600">
+              <p className="text-base leading-relaxed text-gray-600 sm:text-xl">
                 {open.description}
               </p>
 
-              <p className="whitespace-pre-line text-gray-700">
+              <p className="whitespace-pre-line text-base leading-8 text-gray-700 sm:text-lg sm:leading-9">
                 {open.details}
               </p>
 
