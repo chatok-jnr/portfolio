@@ -45,6 +45,15 @@ export const projects: Project[] = [
     github: "https://github.com/orthonik-labs/orthonik-backend", live: "https://orthonik-backend.onrender.com"
   },
   {
+    id: "applydb",
+    name: "ApplyDB",
+    image: "images/projects/applydb.png",
+    tech: ["Java 25", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Docker Compose"],
+    description: "A job application tracker where you design your own templates and follow each application from Applied to Offer.",
+    details: "• Modular monolith backend built with Spring Boot\n• Custom templates, with each application keeping its own JSONB schema snapshot\n• JWT auth with refresh token families and Google OAuth 2.0 sign-in\n• Rate limiting on login, registration, token refresh and uploads\n• Server-side search, filtering, sorting and pagination\n• Dashboard statistics\n• File and profile picture uploads with Cloudinary\n• Database migrations with Flyway\n• Docker Compose setup for running the whole app locally",
+    github: "https://github.com/applydb", live: "https://applydb.netlify.app"
+  },
+  {
     id: "legalaid", name: "LegalAid", image: "images/projects/legalaid.png", tech: ["Java 21", "Spring Boot", "PostgreSQL", "Docker"],
     description: "A legal service marketplace backend for clients, lawyers and admins.",
     details: "• Modular monolith with a 35-table PostgreSQL schema\n• JWT auth with Google OAuth 2.0 and refresh token rotation\n• Contract state machine with role-based cancellation rules\n• Fixed an N+1 query problem, cutting 72 queries to 1 per page",
@@ -73,18 +82,18 @@ export const projects: Project[] = [
 
 export const skills: Record<string, string[]> = {
   Language: ["Java", "C++", "SQL", "JavaScript"],
-  Backend: ["Spring Boot", "Spring Security", "Spring Data JPA", "REST APIs", "Redis", "Pessimistic Locking"],
-  Database: ["PostgreSQL", "MySQL", "Hibernate"],
+  Backend: ["Spring Boot", "Express.js", "Spring Security", "Spring Data JPA", "REST APIs", "Redis", "Pessimistic Locking"],
+  Database: ["PostgreSQL", "MySQL", "Hibernate", "Prisma"],
   Testing: ["JUnit 5", "Mockito", "MockMvc", "k6", "Testcontainers", "Unit Testing", "Integration Testing", "Load Testing"],
-  "DevOps & Tools": ["Git", "Docker", "GitHub Actions", "Maven", "Postman", "Flyway", "CI/CD", "Linux", "Dbeaver"],
+  "DevOps & Tools": ["Git", "Docker", "Docker Compose", "GitHub Actions", "Maven", "Postman", "Flyway", "CI/CD", "Linux", "DBeaver"],
   Concepts: ["DSA", "OOP", "Modular Monolith", "Layered Architecture", "Double-Entry Ledger", "Idempotency", "Concurrency Control"],
 };
 
 export const achievements: { title: string; description: string; image?: string }[] = [
   { title: "ICPC Regional Finalist", image: "images/achievements/icpc.jpg", description: "ICPC Asia Dhaka Regional, 2024 and 2025, with Team UITS_ACES." },
   { title: "Inter-University Contests", image: "images/achievements/contests.jpg", description: "Competed in 6 contests, including IUT, KUET, UIU, AUST and UU." },
-  { title: "BUBT collaborative contest 2025", image: "images/achievements/contests.jpg", description: "Placed 20th among 70+ team" },
-  { title: "UITS Hackify Fest 2025", image: "images/achievements/champion.jpg", description: "Champion by solving most problem" },
+  { title: "BUBT collaborative contest 2025", image: "images/achievements/contests.jpg", description: "Placed 20th among 70+ teams" },
+  { title: "UITS Hackify Fest 2025", image: "images/achievements/champion.jpg", description: "Champion, solving the most problems" },
   { title: "Intra University Programming Contest 2025", image: "images/achievements/champion.jpg", description: "Champion" },
   { title: "UITS Winter Fest 2024 (solo)", image: "images/achievements/champion.jpg", description: "Champion" },
 ];

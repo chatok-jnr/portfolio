@@ -13,9 +13,9 @@ export function Modal({ label, back, children }: { label: string; back: string; 
   }, [back]);
   return (
     <div className="fixed inset-0 z-10 grid place-items-center bg-black/50 p-4" onClick={close}>
-      <div role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()} className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-paper">
+      <div role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()} className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-paper lg:max-w-4xl">
         {children}
-        <div className="px-6 pb-6"><button autoFocus onClick={close} className={button}>Close</button></div>
+        <div className="px-5 pb-6 sm:px-8"><button autoFocus onClick={close} className={`${button} sm:px-5 sm:py-2 sm:text-sm`}>Close</button></div>
       </div>
     </div>
   );
